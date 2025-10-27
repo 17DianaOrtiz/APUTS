@@ -1,0 +1,9 @@
+
+<%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
+
+<sql:setDataSource var = "sistema"
+driver = "com.mysql.jdbc.Driver"
+url = "jdbc:mysql://bbkwhe6bp6djswlsozpi-mysql.services.clever-cloud.com:3306/bbkwhe6bp6djswlsozpi"
+user = "uky7yarc82lrssr7"
+password = "oOoMTr7KfXMIq4SWyDlC" />
+
