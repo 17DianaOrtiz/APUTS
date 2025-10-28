@@ -1,0 +1,31 @@
+body {
+            background: #f4f6f9;
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background-color: #004aad;
+        }
+        .navbar-brand, .nav-link, .navbar-text {
+            color: white !important;
+        }
+        .welcome-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #004aad, #007bff);
+            color: white;
+            border-radius: 0 0 20px 20px;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .progress {
+            height: 20px;
+            border-radius: 10px;
+        }
+        footer {
+            text-align: center;
+            color: #888;
+            margin-top: 40px;
+            padding: 10px;
+        }
