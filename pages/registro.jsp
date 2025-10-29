@@ -27,7 +27,7 @@
     <p class="subtitle">Crea tu cuenta para empezar a acumular APUTS</p>
 
     <!-- Formulario -->
-    <form method="post">
+    <form action="../controller/ProcesarRegistro.jsp" method="post">
         <div class="mb-3">
             <input type="text" name="nombre" class="form-control" placeholder="Nombre completo" required>
         </div>
@@ -44,7 +44,7 @@
             <input type="text" name="programa" class="form-control" placeholder="Programa académico">
         </div>
 
-        <button type="submit" class="btn btn-primary">Registrarme</button>
+        <button type="submit" class="btn btn-primary w-100">Registrarme</button>
     </form>
 
     <!-- Mensaje de conexión -->
@@ -55,39 +55,7 @@
         Conectado - Fecha del servidor: <strong><c:out value="${test.rows[0].fecha}" /></strong>
     </p>
 
-    <!-- Lógica JSP -->
-    <c:if test="${not empty param.correo}">
-        <sql:query var="existe" dataSource="${sistema}">
-            SELECT * FROM usuarios WHERE correo = ?;
-            <sql:param value="${param.correo}" />
-        </sql:query>
-
-        <c:choose>
-            <c:when test="${existe.rowCount > 0}">
-                <div class="alert alert-danger mt-4 text-center">
-                    ⚠️ El correo ya está registrado.
-                </div>
-            </c:when>
-
-            <c:otherwise>
-                <sql:update var="insertado" dataSource="${sistema}">
-                    INSERT INTO usuarios (nombre, correo, contrasena, programa)
-                    VALUES (?, ?, ?, ?);
-                    <sql:param value="${param.nombre}" />
-                    <sql:param value="${param.correo}" />
-                    <sql:param value="${param.contrasena}" />
-                    <sql:param value="${param.programa}" />
-                </sql:update>
-
-                <div class="alert alert-success mt-4 text-center">
-                    ✅ Registro exitoso. Redirigiendo...
-                </div>
-                <meta http-equiv="refresh" content="2;url=../index.jsp">
-            </c:otherwise>
-        </c:choose>
-    </c:if>
-
-    <div class="login-link">
+    <div class="login-link mt-3 text-center">
         ¿Ya tienes cuenta? <a href="../index.jsp">Inicia sesión aquí</a>
     </div>
 </div>

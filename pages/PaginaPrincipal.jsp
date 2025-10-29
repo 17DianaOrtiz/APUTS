@@ -1,15 +1,28 @@
+
 <%@ page contentType="text/html; charset=UTF-8" %>
-<%@ page pageEncoding="UTF-8" %>
+<%@ page isELIgnored="false" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
-<%@ include file="../WEB-INF/jspf/conexion.jspf" %>
 
 <%
-    // Protección: si no hay usuario en sesión, redirigir al login
+    // Redirección si no hay usuario en sesión
     if (session.getAttribute("usuario") == null) {
         response.sendRedirect("../index.jsp");
         return;
     }
+%>
+
+
+<jsp:include page="../controller/CargarDatos.jsp" />
+<%
+    // Obtener el porcentaje desde la sesión
+    Object porcentaje = session.getAttribute("aputsPorcentaje");
+    int porc = 0;
+    if (porcentaje != null) {
+        porc = (int) Math.round(Double.parseDouble(porcentaje.toString()));
+    }
+
+    // Redondear al múltiplo de 10 más cercano
+    int porcRedondeado = (porc / 10) * 10;
 %>
 
 <!DOCTYPE html>
@@ -18,13 +31,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Principal - APUTS</title>
-
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-         @import url('../styles/PaginaPrincipal.css');  
-    </style>
+    <style>@import url('../styles/PaginaPrincipal.css');</style>
 </head>
 
 <body>
@@ -34,7 +42,10 @@
         <div class="container-fluid px-4">
             <a class="navbar-brand fw-bold" href="#">APUTS UTS</a>
             <div class="d-flex align-items-center">
-                <span class="navbar-text me-3">👋 <%= session.getAttribute("usuario") %></span>
+                <span class="navbar-text me-3">👋 <c:out value="${sessionScope.usuario}" /></span>
+                <form action="Lugares.jsp" method="post" class="d-inline">
+                    <button class="btn btn-outline-light btn-sm" type="submit">Lugares</button>
+                </form>
                 <form action="../index.jsp" method="post" class="d-inline">
                     <button class="btn btn-outline-light btn-sm" type="submit">Cerrar sesión</button>
                 </form>
@@ -48,38 +59,55 @@
         <p>Consulta tu progreso, inscríbete en actividades y gana logros.</p>
     </div>
 
+
+    <!-- Mostrar datos cargados -->
     <div class="container mt-5">
 
-        <!-- 1️⃣ PROGRESO GENERAL -->
-        <sql:query var="progreso" dataSource="${sistema}">
-            SELECT * FROM vista_progreso WHERE nombre = ?;
-            <sql:param value="${sessionScope.usuario}" />
-        </sql:query>
-
-        <c:forEach var="p" items="${progreso.rows}">
-            <div class="card mb-4">
-                <div class="card-body text-center">
-                    <h4 class="card-title mb-3">Tu progreso de APUTS</h4>
-                    <p><strong>Total APUTS:</strong> 
-                        <c:out value="${p.total_aputs}" default="0" /> /96
-                    </p>
-                    <div class="progress mb-2">
-                        <div class="progress-bar bg-success" role="progressbar"
-                            style="width: <c:out value='${p.progreso_porcentaje}' default='0' />%;"
-                            aria-valuenow="<c:out value='${p.progreso_porcentaje}' default='0' />"
-                            aria-valuemin="0" aria-valuemax="100">
-                            <c:out value="${p.progreso_porcentaje}" default="0" />%
-                        </div>
+        <!-- APUTS (96) -->
+       <div class="card mb-4 text-center">
+            <div class="card-body">
+                <h4 class="mb-3">Tu Progreso de APUTS (96)</h4>
+                <p><strong>Total APUTS:</strong> 
+                    <c:out value="${sessionScope.total_aputs}" default="0" /> / 96
+                </p>
+                <p><strong>APUTS Faltantes:</strong> 
+                    <c:out value="${sessionScope.aputsFaltantesSess}" default="96" />
+                </p>
+                <div class="progress mb-2">
+                    <div class="progress-bar bg-info progress-<%= porcRedondeado %>" role="progressbar">
+                        <%= porc %>%
                     </div>
                 </div>
             </div>
-        </c:forEach>
+        </div>
+
+        <!-- Estadísticas de APUTS -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4 class="card-title text-primary">Estadísticas de APUTS</h4>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Promedio Semanal
+                        <span class="badge bg-primary rounded-pill"><c:out value="${sessionScope.promedioSemanalSess}" default="0" /></span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Promedio Mensual
+                        <span class="badge bg-primary rounded-pill"><c:out value="${sessionScope.promedioMensualSess}" default="0" /></span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Promedio Anual
+                        <span class="badge bg-primary rounded-pill"><c:out value="${sessionScope.promedioAnualSess}" default="0" /></span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Promedio Semestral
+                        <span class="badge bg-primary rounded-pill"><c:out value="${sessionScope.promedioSemestralSess}" default="0" /></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
 
         <!-- 2️⃣ LUGARES DISPONIBLES -->
-        <sql:query var="lugares" dataSource="${sistema}">
-            SELECT * FROM lugares ORDER BY fecha DESC;
-        </sql:query>
-
         <div class="card mb-4">
             <div class="card-body">
                 <h4 class="card-title text-primary">🏫 Lugares y Actividades Disponibles</h4>
@@ -116,13 +144,6 @@
         </div>
 
         <!-- 3️⃣ LOGROS -->
-        <sql:query var="logros" dataSource="${sistema}">
-            SELECT * FROM logros 
-            INNER JOIN usuarios ON logros.id_usuario = usuarios.id_usuario 
-            WHERE usuarios.nombre = ?;
-            <sql:param value="${sessionScope.usuario}" />
-        </sql:query>
-
         <div class="card mb-5">
             <div class="card-body">
                 <h4 class="card-title text-warning">🏅 Tus Logros</h4>
