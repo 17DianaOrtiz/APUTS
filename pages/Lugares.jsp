@@ -14,10 +14,6 @@
 %>
 
 
-<sql:query var="lugares" dataSource="${sistema}">
-    SELECT * FROM lugares ORDER BY fecha DESC;
-</sql:query>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -32,11 +28,17 @@
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid px-4">
-            <a class="navbar-brand fw-bold" href="#">APUTS UTS</a>
+            <a class="navbar-brand fw-bold" href="PaginaPrincipal.jsp">APUTS UTS</a>
             <div class="d-flex align-items-center">
                 <span class="navbar-text me-3">👋 <c:out value="${sessionScope.usuario}" /></span>
+                <form action="PaginaPrincipal.jsp" method="post" class="d-inline">
+                    <button class="btn btn-outline-light me-2 btn-sm" type="submit">Home</button>
+                </form>
+                <form action="Apuestas.jsp" method="post" class="d-inline">
+                    <button class="btn btn-outline-light me-2 btn-sm" type="submit">Apuestas</button>
+                </form>
                 <form action="Lugares.jsp" method="post" class="d-inline">
-                    <button class="btn btn-outline-light btn-sm" type="submit">Lugares</button>
+                    <button class="btn btn-outline-light me-2 btn-sm" type="submit">Lugares</button>
                 </form>
                 <form action="../index.jsp" method="post" class="d-inline">
                     <button class="btn btn-outline-light btn-sm" type="submit">Cerrar sesión</button>
@@ -70,7 +72,8 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <c:forEach var="l" items="${lugares.rows}">
+                            <jsp:include page="../controller/CargarLugares.jsp" />
+                            <c:forEach var="l" items="${lugaresData}">
                                 <tr>
                                     <td>${l.id_lugar}</td>
                                     <td>${l.nombre}</td>

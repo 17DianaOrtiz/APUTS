@@ -22,7 +22,7 @@
             <!-- Insertar nuevo usuario -->
             <sql:update var="insertado" dataSource="${sistema}">
                 INSERT INTO usuarios (nombre, correo, contrasena, programa, total_aputs)
-                VALUES (?, ?, ?, ?, 10);
+                VALUES (?, ?, ?, ?, 0);
                 <sql:param value="${param.nombre}" />
                 <sql:param value="${param.correo}" />
                 <sql:param value="${param.contrasena}" />
