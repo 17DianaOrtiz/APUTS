@@ -11,8 +11,9 @@
     }
 %>
 
-
+<jsp:include page="../controller/ApuestasUsuario.jsp" />
 <jsp:include page="../controller/CargarDatos.jsp" />
+<jsp:include page="../controller/CargarLogros.jsp" />
 <%
     // Obtener el porcentaje desde la sesión
     Object porcentaje = session.getAttribute("aputsPorcentaje");
@@ -113,52 +114,96 @@
         </div>
 
 
-        <!-- 2️⃣ LUGARES DISPONIBLES -->
-        <div class="card mb-4">
+        <div class="card mb-5">
             <div class="card-body">
-                <h4 class="card-title text-primary">🏫 Lugares y Actividades Disponibles</h4>
+                <h4 class="card-title text-success">🎲 Mis Apuestas</h4>
                 <div class="table-responsive mt-3">
-                    <table class="table table-striped align-middle">
-                        <thead class="table-primary">
+                <table class="table table-striped align-middle">
+                    <thead class="table-success">
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Descripción</th>
+                        <th>APUTS</th>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Acción</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <c:choose>
+                        <c:when test="${not empty apu}">
+                        <c:forEach var="a" items="${apu}">
                             <tr>
-                                <th>Nombre</th>
-                                <th>Categoría</th>
-                                <th>Descripción</th>
-                                <th>APUTS</th>
-                                <th>Acción</th>
+                            <td>${a.id_apuesta}</td>
+                            <td>${a.titulo}</td>
+                            <td>${a.descripcion}</td>
+                            <td>${a.aputs}</td>
+                            <td>${a.fecha_apuesta}</td>
+                            <td>
+                                <c:choose>
+                                <c:when test="${a.tipo eq 'Creador'}">
+                                    <span class="badge bg-success">Creador</span>
+                                </c:when>
+                                <c:otherwise>
+                                    <span class="badge bg-primary">Participante</span>
+                                </c:otherwise>
+                                </c:choose>
+                            </td>
+                            <td>
+                                <c:choose>
+                                    <c:when test="${a.estado_ganada == 0}">
+                                        <c:choose>
+                                            <c:when test="${a.tipo eq 'Creador'}">
+                                                <form method="post" action="../controller/EliminarApuesta.jsp">
+                                                    <input type="hidden" name="id_apuesta" value="${a.id_apuesta}">
+                                                    <button class="btn btn-sm btn-danger"
+                                                            onclick="return confirm('¿Eliminar esta apuesta?')">
+                                                        Eliminar
+                                                    </button>
+                                                </form>
+                                            </c:when>
+                                            <c:otherwise>
+                                                <form method="post" action="../controller/SalirApuestas.jsp">
+                                                    <input type="hidden" name="id_usuario" value="${sessionScope.id_usuario}">
+                                                    <input type="hidden" name="id_apuesta" value="${a.id_apuesta}">
+                                                    <button class="btn btn-sm btn-warning"
+                                                            onclick="return confirm('¿Deseas salir de esta apuesta?')">
+                                                        Salir
+                                                    </button>
+                                                </form>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <span class="badge bg-warning text-dark">Pagada</span>
+                                    </c:otherwise>
+                                </c:choose>
+                            </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            <c:forEach var="l" items="${lugares.rows}">
-                                <tr>
-                                    <td>${l.nombre}</td>
-                                    <td>${l.categoria}</td>
-                                    <td>${l.descripcion}</td>
-                                    <td>${l.aputs_valor}</td>
-                                    <td>
-                                        <form method="post" action="inscribirse.jsp">
-                                            <input type="hidden" name="id_lugar" value="${l.id_lugar}">
-                                            <button class="btn btn-sm btn-success">Inscribirme</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            </c:forEach>
-                        </tbody>
-                    </table>
+                        </c:forEach>
+                        </c:when>
+                        <c:otherwise>
+                        <tr><td colspan="7" class="text-center text-muted">No tienes apuestas registradas.</td></tr>
+                        </c:otherwise>
+                    </c:choose>
+                    </tbody>
+                </table>
                 </div>
             </div>
-        </div>
+            </div>
+
 
         <!-- 3️⃣ LOGROS -->
         <div class="card mb-5">
             <div class="card-body">
                 <h4 class="card-title text-warning">🏅 Tus Logros</h4>
                 <c:choose>
-                    <c:when test="${logros.rowCount > 0}">
+                    <c:when test="${not empty logros}">
                         <ul class="list-group mt-3">
-                            <c:forEach var="l" items="${logros.rows}">
+                            <c:forEach var="l" items="${logros}">
                                 <li class="list-group-item">
-                                    <strong>${l.nombre}</strong> — ${l.descripcion}
+                                    <strong>${l.titulo}</strong> — ${l.descripcion}
                                     <span class="text-muted float-end">${l.fecha_obtencion}</span>
                                 </li>
                             </c:forEach>

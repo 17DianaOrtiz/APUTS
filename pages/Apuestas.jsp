@@ -57,9 +57,14 @@
 
         <!-- 🟢 BOTÓN NUEVA APUESTA -->
         <div class="d-flex justify-content-end mb-3">
-            <form action="CrearApuesta.jsp" method="get">
-                <button type="submit" class="btn btn-success">
+            <form action="FormGuardarApuesta.jsp" method="get">
+                <button type="submit" class="btn btn-success me-2">
                     <span class="fw-bold fs-5">+</span> Nueva Apuesta
+                </button>
+            </form>
+            <form action="MisApuestas.jsp" method="get">
+                <button type="submit" class="btn btn-success me-2">
+                    <span class="fw-bold fs-5">❤</span> Mis Apuestas
                 </button>
             </form>
         </div>
@@ -91,14 +96,54 @@
                                             <td>${a.aputs}</td>
                                             <td>${a.fecha_apuesta}</td>
                                             <td>
-                                                <form method="post" action="../controller/Apostar.jsp">
-                                                    <input type="hidden" name="id_apuesta" value="${a.id_apuesta}">
-                                                    <button class="btn btn-sm btn-success text-white">Apostar</button>
-                                                </form>
-                                                <form method="post" action="../controller/EliminarApuesta.jsp">
-                                                    <input type="hidden" name="id_apuesta" value="${a.id_apuesta}">
-                                                    <button class="btn btn-sm btn-info text-white">Eliminar</button>
-                                                </form>
+                                                <div class="d-flex">
+                                                    <%-- Obtener el estado de si el usuario ya apostó para esta apuesta --%>
+                                                    <c:set var="usuarioYaAposto" value="${apuestasUsuarioStatus[a.id_apuesta]}" />
+
+                                                    <!-- Si el usuario NO es el creador, mostrar Apostar -->
+                                                    <c:if test="${a.id_usuario != sessionScope.id_usuario && a.estado_ganada == 0}">
+                                                        <form method="post" action="../controller/Apostar.jsp">
+                                                            <input type="hidden" name="id_apuesta" value="${a.id_apuesta}">
+                                                            <button class="btn btn-sm btn-success me-2 text-white" ${usuarioYaAposto ? 'disabled' : ''}>
+                                                                Apostar
+                                                            </button>
+                                                        </form>
+                                                    </c:if>
+                                                    <c:if test="${a.id_usuario != sessionScope.id_usuario && a.estado_ganada == 0 && usuarioYaAposto}">
+                                                        <span class="badge bg-secondary me-2">Ya apostaste</span>
+                                                    </c:if>
+
+                                                    <!-- Si el usuario SÍ es el creador, mostrar un mensaje o nada -->
+                                                    <c:if test="${a.id_usuario == sessionScope.id_usuario}">
+                                                        <span class="badge bg-info me-2">Tu apuesta</span>
+                                                    </c:if>
+
+                                                    <!-- Eliminar solo visible al creador y si no ha sido ganada -->
+                                                    <c:if test="${a.id_usuario == sessionScope.id_usuario && a.estado_ganada == 0}">
+                                                        <form method="post" action="../controller/EliminarApuesta.jsp">
+                                                            <input type="hidden" name="id_apuesta" value="${a.id_apuesta}">
+                                                            <button class="btn btn-sm btn-danger" type="submit"
+                                                                    onclick="return confirm('¿Seguro que deseas eliminar esta apuesta?')">
+                                                                Eliminar
+                                                            </button>
+                                                        </form>
+                                                    </c:if>
+                                                    <c:if test="${(sessionScope.rol == 'Administrador' || sessionScope.rol == 'Director') && a.estado_ganada == 0}">
+                                                        <form method="post" action="../controller/MarcarGanada.jsp" class="me-2">
+                                                            <input type="hidden" name="id_apuesta" value="${a.id_apuesta}">
+                                                            <input type="hidden" name="aputs" value="${a.aputs}">
+                                                            <button class="btn btn-warning btn-sm text-dark">
+                                                                ✅ Ganó
+                                                            </button>
+                                                        </form>
+                                                    </c:if>
+
+                                                    <!-- Si ya se marcó como ganada -->
+                                                    <c:if test="${a.estado_ganada == 1}">
+                                                        <span class="badge bg-warning text-dark me-2">Pagada</span>
+                                                    </c:if>
+
+                                                </div>
                                             </td>
                                         </tr>
                                     </c:forEach>

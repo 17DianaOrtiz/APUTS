@@ -32,11 +32,7 @@
             <label class="form-label">Descripción</label>
             <textarea name="descripcion" class="form-control" rows="3" required></textarea>
         </div>
-
-        <div class="mb-3">
-            <label class="form-label">Valor APUTS</label>
-            <input type="number" name="aputs" class="form-control" required min="1">
-        </div>
+        
         <div class="mb-3">
             <label for="fecha_vencimiento" class="form-label">Fecha de Vencimiento</label>
             <input type="datetime-local" class="form-control" id="fecha_vencimiento" name="fecha_vencimiento" required>

@@ -53,6 +53,18 @@
         <p>LUGARES DISPONIBLES</p>
     </div>
 
+    <c:if test="${sessionScope.rol eq 'Administrador' or sessionScope.rol eq 'Director'}">
+        <div class="d-flex justify-content-end mb-3">
+            <form action="FormLugar.jsp" method="get">
+                <button type="submit" class="btn btn-success me-2">
+                    <span class="fw-bold fs-5">+</span> Nuevo Evento 
+                </button>
+            </form>
+        </div>
+    </c:if>
+
+    
+
         <!-- 2️⃣ LUGARES DISPONIBLES -->
         <div class="card mb-4">
             <div class="card-body">
@@ -83,10 +95,31 @@
                                     <td>${l.aputs_valor}</td>
                                     <td>${l.fecha}</td>
                                     <td>
-                                        <form method="post" action="inscribirse.jsp">
-                                            <input type="hidden" name="id_lugar" value="${l.id_lugar}">
-                                            <button class="btn btn-sm btn-success">Inscribirme</button>
-                                        </form>
+                                        <div class="d-flex">
+                                            <c:if test="${sessionScope.rol eq 'Administrador' or sessionScope.rol eq 'Director'}">
+                                                <form method="post" action="FormLugar.jsp">
+                                                    <input type="hidden" name="id_lugar" value="${l.id_lugar}">
+                                                    <button class="btn btn-sm me-2 btn-success">Actualizar</button>
+                                                </form>
+                                                <form method="post" action="../controller/EliminarLugar.jsp">
+                                                    <input type="hidden" name="id_lugar" value="${l.id_lugar}">
+                                                    <button class="btn btn-sm me-2 btn-success">Eliminar</button>
+                                                </form>
+                                            </c:if>
+                                            <c:set var="usuarioInscrito" value="${lugaresUsuarioInscritoStatus[l.id_lugar]}" />
+                                            <c:choose>
+                                                <c:when test="${usuarioInscrito}">
+                                                    <span class="badge bg-info me-2">Ya inscrito</span>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <form method="post" action="../controller/InscribirseEvento.jsp">
+                                                        <input type="hidden" name="id_lugar" value="${l.id_lugar}">
+                                                        <button class="btn btn-sm me-2 btn-success">Inscribirme</button>
+                                                    </form>
+                                                </c:otherwise>
+                                            </c:choose>
+                                        </div>
+                                        
                                     </td>
                                 </tr>
                             </c:forEach>

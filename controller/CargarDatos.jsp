@@ -14,17 +14,25 @@
 <sql:query var="aputsStats" dataSource="${sistema}">
     SELECT
         u.total_aputs,
-        96 - u.total_aputs AS aputs_faltantes,
-        AVG(CASE WHEN YEARWEEK(a.fecha_Obtencion) = YEARWEEK(NOW()) THEN a.cantidad END) AS promedio_semanal,
-        AVG(CASE WHEN MONTH(a.fecha_Obtencion) = MONTH(NOW()) AND YEAR(a.fecha_Obtencion) = YEAR(NOW()) THEN a.cantidad END) AS promedio_mensual,
-        AVG(CASE WHEN YEAR(a.fecha_Obtencion) = YEAR(NOW()) THEN a.cantidad END) AS promedio_anual,
-        AVG(CASE WHEN YEAR(a.fecha_Obtencion) = YEAR(NOW())
-                 AND ((MONTH(NOW()) BETWEEN 1 AND 6 AND MONTH(a.fecha_Obtencion) BETWEEN 1 AND 6)
-                   OR (MONTH(NOW()) BETWEEN 7 AND 12 AND MONTH(a.fecha_Obtencion) BETWEEN 7 AND 12))
-            THEN a.cantidad END) AS promedio_semestral
+        (96 - u.total_aputs) AS aputs_faltantes,
+        COALESCE(AVG(CASE 
+            WHEN a.fecha_Obtencion >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) 
+            THEN a.cantidad END), 0) AS promedio_semanal,
+        COALESCE(AVG(CASE 
+            WHEN a.fecha_Obtencion >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
+            THEN a.cantidad END), 0) AS promedio_mensual,
+        COALESCE(AVG(CASE 
+            WHEN YEAR(a.fecha_Obtencion) = YEAR(NOW())
+            THEN a.cantidad END), 0) AS promedio_anual,
+        COALESCE(AVG(CASE 
+            WHEN YEAR(a.fecha_Obtencion) = YEAR(NOW()) AND 
+                 ((MONTH(NOW()) BETWEEN 1 AND 6 AND MONTH(a.fecha_Obtencion) BETWEEN 1 AND 6)
+              OR (MONTH(NOW()) BETWEEN 7 AND 12 AND MONTH(a.fecha_Obtencion) BETWEEN 7 AND 12))
+            THEN a.cantidad END), 0) AS promedio_semestral
     FROM usuarios u
     LEFT JOIN aputs a ON u.id_usuario = a.id_usuario
-    WHERE u.id_usuario = ?;
+    WHERE u.id_usuario = ?
+    GROUP BY u.id_usuario;
     <sql:param value="${sessionScope.id_usuario}" />
 </sql:query>
 

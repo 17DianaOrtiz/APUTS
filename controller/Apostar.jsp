@@ -1,19 +1,19 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/sql" prefix="sql" %>
+<%@ taglib prefix="sql" uri="http://java.sun.com/jsp/jstl/sql" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ include file="../WEB-INF/jspf/conexion.jspf" %>
 
 <%
-    String idApuesta = request.getParameter("id_apuesta");
-    String idUsuario = (String) session.getAttribute("id_usuario");
+    Integer idApuesta = Integer.parseInt(request.getParameter("id_apuesta"));
+   Integer idUsuario = (Integer) session.getAttribute("id_usuario");
 %>
 
-<sql:setDataSource var="ds" driver="com.mysql.jdbc.Driver"
-    url="jdbc:mysql://localhost/tu_base"
-    user="root" password=""/>
 
-<sql:update dataSource="${ds}">
+<sql:update dataSource="${sistema}">
     INSERT INTO apuestas_usuarios (id_usuario, id_apuesta)
     VALUES (?, ?);
     <sql:param value="<%= idUsuario %>"/>
     <sql:param value="<%= idApuesta %>"/>
 </sql:update>
-
-<jsp:forward page="../pages/Lugares.jsp" />
+<%
+    response.sendRedirect("../pages/Apuestas.jsp");
+%>
