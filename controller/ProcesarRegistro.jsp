@@ -19,7 +19,7 @@
         </c:when>
 
         <c:otherwise>
-            <!-- Insertar nuevo usuario -->
+          
             <sql:update var="insertado" dataSource="${sistema}">
                 INSERT INTO usuarios (nombre, correo, contrasena, programa, total_aputs)
                 VALUES (?, ?, ?, ?, 0);

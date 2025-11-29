@@ -10,7 +10,7 @@
     }
 %>
 
-<!-- Incluimos la lógica SQL -->
+
 <jsp:include page="../controller/MisApuestas.jsp" />
 
 <!DOCTYPE html>
@@ -20,16 +20,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apuestas - APUTS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>@import url('../styles/PaginaPrincipal.css');</style>
+    <link rel="stylesheet" href="../styles/PaginaPrincipal.css">
+    <link rel="stylesheet" href="../styles/dark-mode.css">
 </head>
 
 <body>
-     <jsp:include page="../controller/MisApuestas.jsp" />
-    <!-- NAVBAR -->
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
+    
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid px-4">
             <a class="navbar-brand fw-bold" href="PaginaPrincipal.jsp">APUTS UTS</a>
             <div class="d-flex align-items-center">
+                <button id="theme-toggle" class="btn btn-light-mode">🌙</button>
                 <span class="navbar-text me-3">👋 <c:out value="${sessionScope.usuario}" /></span>
                 <form action="PaginaPrincipal.jsp" method="post" class="d-inline">
                     <button class="btn btn-outline-light me-2 btn-sm" type="submit">Home</button>
@@ -47,7 +56,7 @@
         </div>
     </nav>
 
-    <!-- SECCIÓN DE BIENVENIDA -->
+   
     <div class="welcome-section">
         <h2>🎲 Mis Apuestas</h2>
         <p>Consulta las apuestas que has realizado y en las que has apostado.</p>
@@ -55,7 +64,7 @@
 
     <div class="container mt-4">
 
-       <!-- 🎯 Apuestas que he creado -->
+      
         <div class="card mb-5">
             <div class="card-body">
                 <h4 class="card-title text-success">📢 Apuestas que he creado</h4>
@@ -95,7 +104,7 @@
             </div>
         </div>
 
-        <!-- 🎯 Apuestas en las que estoy inscrito -->
+        
         <div class="card mb-5">
             <div class="card-body">
                 <h4 class="card-title text-primary">🎲 Apuestas en las que participo</h4>
@@ -123,7 +132,7 @@
                                                     <td>${r.aputs}</td>
                                                     <td>${r.fecha_apuesta}</td>
                                                     <td>
-                                                        <form method="post" action="../controller/SalirApuestas.jsp">
+                                                        <form method="post" action="../controller/SalirApuestas.jsp" onsubmit="return confirmarSalida()">
                                                             <input type="hidden" name="id_usuario" value="${sessionScope.id_usuario}">
                                                             <input type="hidden" name="id_apuesta" value="${r.id_apuesta}">
                                                             <button class="btn btn-sm btn-danger" type="submit">Salir</button>
@@ -151,5 +160,11 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/theme.js" defer></script>
+    <script>
+    function confirmarSalida() {
+        return confirm("¿Estás seguro de que deseas salir de esta apuesta?");
+    }
+    </script>
 </body>
 </html>

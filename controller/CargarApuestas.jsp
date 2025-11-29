@@ -6,7 +6,7 @@
     SELECT * FROM apuestas ORDER BY fecha_apuesta DESC;
 </sql:query>
 
-<!-- Guardamos las filas en el request -->
+
 <c:set var="apuestas" value="${apuestasQuery.rows}" scope="request" />
 
 <%-- Crear un mapa para almacenar si el usuario ya apostó en cada apuesta --%>

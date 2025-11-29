@@ -21,15 +21,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Principal - APUTS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>@import url('../styles/PaginaPrincipal.css');</style>
+    <link rel="stylesheet" href="../styles/PaginaPrincipal.css">
+    <link rel="stylesheet" href="../styles/dark-mode.css">
 </head>
 
 <body>
-    <!-- NAVBAR -->
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
+   
+   
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid px-4">
             <a class="navbar-brand fw-bold" href="PaginaPrincipal.jsp">APUTS UTS</a>
             <div class="d-flex align-items-center">
+                <button id="theme-toggle" class="btn btn-light-mode">🌙</button>
                 <span class="navbar-text me-3">👋 <c:out value="${sessionScope.usuario}" /></span>
                 <form action="PaginaPrincipal.jsp" method="post" class="d-inline">
                     <button class="btn btn-outline-light me-2 btn-sm" type="submit">Home</button>
@@ -47,25 +58,52 @@
         </div>
     </nav>
 
-    <!-- SECCIÓN DE BIENVENIDA -->
+   
     <div class="welcome-section">
         <h2>Sistema de gestión de APUTS 🎓</h2>
         <p>LUGARES DISPONIBLES</p>
     </div>
 
-    <c:if test="${sessionScope.rol eq 'Administrador' or sessionScope.rol eq 'Director'}">
-        <div class="d-flex justify-content-end mb-3">
-            <form action="FormLugar.jsp" method="get">
-                <button type="submit" class="btn btn-success me-2">
-                    <span class="fw-bold fs-5">+</span> Nuevo Evento 
-                </button>
+    <div class="container mt-5">
+
+        <c:if test="${sessionScope.rol eq 'Administrador' or sessionScope.rol eq 'Director'}">
+            <div class="d-flex justify-content-end mb-4">
+                <form action="FormLugar.jsp" method="get">
+                    <button type="submit" class="btn btn-success me-2">
+                        <span class="fw-bold fs-5">+</span> Nuevo Evento 
+                    </button>
+                </form>
+            </div>
+        </c:if>
+
+      
+        <div class="card p-3 mb-4">
+            <form method="get" action="Lugares.jsp" class="row g-3">
+
+               
+                <div class="col-md-4">
+                    <label class="form-label">Categoría</label>
+                    <select name="categoria" class="form-select">
+                        <option value="">Todas</option>
+                        <option value="Deporte"   ${param.categoria == 'Deporte' ? 'selected' : ''}>Deporte</option>
+                        <option value="Academico" ${param.categoria == 'Academico' ? 'selected' : ''}>Académico</option>
+                        <option value="Cultural"  ${param.categoria == 'Cultural' ? 'selected' : ''}>Cultural</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Fecha</label>
+                    <input type="date" name="fecha" class="form-control" value="${param.fecha}">
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-primary w-100" type="submit">Filtrar</button>
+                </div>
+
             </form>
         </div>
-    </c:if>
 
-    
 
-        <!-- 2️⃣ LUGARES DISPONIBLES -->
         <div class="card mb-4">
             <div class="card-body">
                 <h4 class="card-title text-primary">🏫 Lugares y Actividades Disponibles</h4>
@@ -101,9 +139,10 @@
                                                     <input type="hidden" name="id_lugar" value="${l.id_lugar}">
                                                     <button class="btn btn-sm me-2 btn-success">Actualizar</button>
                                                 </form>
-                                                <form method="post" action="../controller/EliminarLugar.jsp">
+                                               <form method="post" action="../controller/EliminarLugar.jsp"
+                                                    onsubmit="return confirm('¿Estás seguro de que deseas eliminar este lugar? Esta acción no se puede deshacer.');">
                                                     <input type="hidden" name="id_lugar" value="${l.id_lugar}">
-                                                    <button class="btn btn-sm me-2 btn-success">Eliminar</button>
+                                                    <button class="btn btn-sm btn-danger me-2 ">Eliminar</button>
                                                 </form>
                                             </c:if>
                                             <c:set var="usuarioInscrito" value="${lugaresUsuarioInscritoStatus[l.id_lugar]}" />
@@ -128,9 +167,6 @@
                 </div>
             </div>
         </div>
-
-       
-
     </div>
 
     <footer>
@@ -138,5 +174,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/theme.js" defer></script>
 </body>
 </html>

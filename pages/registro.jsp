@@ -11,22 +11,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro - APUTS UTS</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Estilos personalizados -->
-    <style>
-       @import url('../styles/registro.css');  
-    </style>
+    <link rel="stylesheet" href="../styles/PaginaPrincipal.css">
+    <link rel="stylesheet" href="../styles/registro.css">
+    <link rel="stylesheet" href="../styles/dark-mode.css">
 </head>
 
-<body>
+<body class="register-page">
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
 
 <div class="register-box">
     <h1>Registro APUTS</h1>
     <p class="subtitle">Crea tu cuenta para empezar a acumular APUTS</p>
 
-    <!-- Formulario -->
     <form action="../controller/ProcesarRegistro.jsp" method="post">
         <div class="mb-3">
             <input type="text" name="nombre" class="form-control" placeholder="Nombre completo" required>
@@ -47,7 +51,6 @@
         <button type="submit" class="btn btn-primary w-100">Registrarme</button>
     </form>
 
-    <!-- Mensaje de conexión -->
     <sql:query var="test" dataSource="${sistema}">
         SELECT NOW() AS fecha;
     </sql:query>
@@ -60,8 +63,7 @@
     </div>
 </div>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+<script src="httpshttps://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/theme.js" defer></script>
 </body>
 </html>

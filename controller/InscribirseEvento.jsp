@@ -8,7 +8,7 @@
     String idLugar = request.getParameter("id_lugar");
 %>
 
-<!-- 1️⃣ Obtener los Aputs del lugar -->
+<!-- Obtener los Aputs del lugar -->
 <sql:query dataSource="${sistema}" var="datosLugar">
     SELECT aputs_valor FROM lugares WHERE id_lugar = ?;
     <sql:param value="<%= idLugar %>" />
@@ -19,7 +19,7 @@
     <c:set var="valorAputs" value="${l.aputs_valor}" />
 </c:forEach>
 
-<!-- 2️⃣ Insertar la inscripción -->
+<!--Insertar la inscripción -->
 <sql:update dataSource="${sistema}" var="insertarInscripcion">
     INSERT INTO inscripciones (id_usuario, id_lugar, fecha_inscripcion)
     VALUES (?, ?, NOW());
@@ -27,14 +27,14 @@
     <sql:param value="<%= idLugar %>" />
 </sql:update>
 
-<!-- 3️⃣ Sumar los Aputs al usuario -->
+<!--Sumar los Aputs al usuario -->
 <sql:update dataSource="${sistema}" var="actualizarUsuario">
     UPDATE usuarios SET total_aputs = total_aputs + ? WHERE id_usuario = ?;
     <sql:param value="${valorAputs}" />
     <sql:param value="<%= idUsuario %>" />
 </sql:update>
 
-<!-- 4️⃣ Confirmar -->
+
 <script>
     alert("✅ Te has inscrito correctamente y ganaste ${valorAputs} Aputs.");
     window.location.href = "../pages/Lugares.jsp";

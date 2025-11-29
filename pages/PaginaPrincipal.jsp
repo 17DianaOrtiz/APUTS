@@ -1,7 +1,9 @@
 
 <%@ page contentType="text/html; charset=UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <%@ page isELIgnored="false" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <%
     // Redirección si no hay usuario en sesión
@@ -11,9 +13,11 @@
     }
 %>
 
+<jsp:include page="../controller/CargarLugares.jsp" />
 <jsp:include page="../controller/ApuestasUsuario.jsp" />
 <jsp:include page="../controller/CargarDatos.jsp" />
 <jsp:include page="../controller/CargarLogros.jsp" />
+
 <%
     // Obtener el porcentaje desde la sesión
     Object porcentaje = session.getAttribute("aputsPorcentaje");
@@ -21,9 +25,7 @@
     if (porcentaje != null) {
         porc = (int) Math.round(Double.parseDouble(porcentaje.toString()));
     }
-
-    // Redondear al múltiplo de 10 más cercano
-    int porcRedondeado = (porc / 10) * 10;
+    pageContext.setAttribute("porc", porc);
 %>
 
 <!DOCTYPE html>
@@ -33,44 +35,115 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Principal - APUTS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>@import url('../styles/PaginaPrincipal.css');</style>
+    <link rel="stylesheet" href="../styles/PaginaPrincipal.css">
+    <link rel="stylesheet" href="../styles/dark-mode.css">
+    <link rel="stylesheet" href="calendario.css">
+
+    
 </head>
 
+
 <body>
+    
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
+    <script>
+    const lugaresJS = [
+        <c:forEach var="l" items="${lugaresData}" varStatus="x">
+        {
+            id: "${l.id_lugar}",
+            titulo: "${fn:escapeXml(l.titulo)}",
+            fecha: "${l.fecha}",
+            cupos: "${l.cupos}",
+            descripcion: "${fn:escapeXml(l.descripcion)}"
+        }<c:if test="${!x.last}">,</c:if>
+        </c:forEach>
+    ];
+</script>
+
+  <script src="js/calendario.js"></script>
+
+
 
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid px-4">
-            <a class="navbar-brand fw-bold" href="PaginaPrincipal.jsp">APUTS UTS</a>
+
+            <a class="navbar-brand fw-bold" href="PaginaPrincipal.jsp">
+                <span class="logo-espacio"></span> 
+                APUTS UTS
+            </a>
+
             <div class="d-flex align-items-center">
+
+                <button id="theme-toggle" class="btn btn-light-mode">🌙</button>
+                
+                <button class="btn btn-light-mode" data-bs-toggle="modal" data-bs-target="#calendarModal">📅</button>
+
                 <span class="navbar-text me-3">👋 <c:out value="${sessionScope.usuario}" /></span>
+
+                <form action="EditarPerfil.jsp" method="post" class="d-inline">
+                    <button class="btn btn-outline-light me-2 btn-sm" type="submit">Editar Perfil</button>
+                </form>
+
                 <form action="PaginaPrincipal.jsp" method="post" class="d-inline">
                     <button class="btn btn-outline-light me-2 btn-sm" type="submit">Home</button>
                 </form>
+
                 <form action="Apuestas.jsp" method="post" class="d-inline">
                     <button class="btn btn-outline-light me-2 btn-sm" type="submit">Apuestas</button>
                 </form>
+
+
                 <form action="Lugares.jsp" method="post" class="d-inline">
                     <button class="btn btn-outline-light me-2 btn-sm" type="submit">Lugares</button>
                 </form>
+
                 <form action="../index.jsp" method="post" class="d-inline">
                     <button class="btn btn-outline-light btn-sm" type="submit">Cerrar sesión</button>
                 </form>
+
             </div>
         </div>
     </nav>
 
-    <!-- SECCIÓN DE BIENVENIDA -->
+
+  
     <div class="welcome-section">
         <h2>Bienvenido al sistema de gestión de APUTS 🎓</h2>
         <p>Consulta tu progreso, inscríbete en actividades y gana logros.</p>
     </div>
 
 
-    <!-- Mostrar datos cargados -->
+     
+    <div class="modal fade" id="calendarModal" tabindex="-1" aria-labelledby="calendarModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="calendarModalLabel">📅 Calendario de Actividades</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="card-text">Haz clic en un día para ver los lugares disponibles.</p>
+                    <div id="calendar-container" class="mt-3">
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    
     <div class="container mt-5">
 
-        <!-- APUTS (96) -->
+        
        <div class="card mb-4 text-center">
             <div class="card-body">
                 <h4 class="mb-3">Tu Progreso de APUTS (96)</h4>
@@ -81,37 +154,38 @@
                     <c:out value="${sessionScope.aputsFaltantesSess}" default="96" />
                 </p>
                 <div class="progress mb-2">
-                    <div class="progress-bar bg-info progress-<%= porcRedondeado %>" role="progressbar">
-                        <%= porc %>%
+                    <div class="progress-bar bg-info" role="progressbar" style="--progress-width: ${porc}%;" aria-valuenow="${porc}" aria-valuemin="0" aria-valuemax="100">
+                        ${porc}%
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Estadísticas de APUTS -->
+
         <div class="card mb-4">
             <div class="card-body">
-                <h4 class="card-title text-primary">Estadísticas de APUTS</h4>
+                <h4 class="card-title text-green">Estadísticas de APUTS</h4>
                 <ul class="list-group list-group-flush">
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         Promedio Semanal
-                        <span class="badge bg-primary rounded-pill"><c:out value="${sessionScope.promedioSemanalSess}" default="0" /></span>
+                        <span class="badge bg-green rounded-pill"><c:out value="${sessionScope.promedioSemanalSess}" default="0" /></span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         Promedio Mensual
-                        <span class="badge bg-primary rounded-pill"><c:out value="${sessionScope.promedioMensualSess}" default="0" /></span>
+                        <span class="badge bg-green rounded-pill"><c:out value="${sessionScope.promedioMensualSess}" default="0" /></span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         Promedio Anual
-                        <span class="badge bg-primary rounded-pill"><c:out value="${sessionScope.promedioAnualSess}" default="0" /></span>
+                        <span class="badge bg-green rounded-pill"><c:out value="${sessionScope.promedioAnualSess}" default="0" /></span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         Promedio Semestral
-                        <span class="badge bg-primary rounded-pill"><c:out value="${sessionScope.promedioSemestralSess}" default="0" /></span>
+                        <span class="badge bg-green rounded-pill"><c:out value="${sessionScope.promedioSemestralSess}" default="0" /></span>
                     </li>
                 </ul>
             </div>
         </div>
+
 
 
         <div class="card mb-5">
@@ -194,7 +268,7 @@
             </div>
 
 
-        <!-- 3️⃣ LOGROS -->
+
         <div class="card mb-5">
             <div class="card-body">
                 <h4 class="card-title text-warning">🏅 Tus Logros</h4>
@@ -223,5 +297,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/theme.js" defer></script>
+    <script src="calendario.js" defer></script>
 </body>
+
 </html>

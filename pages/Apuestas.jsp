@@ -10,7 +10,7 @@
     }
 %>
 
-<!-- Incluimos la lógica SQL -->
+
 <jsp:include page="../controller/CargarApuestas.jsp" />
 
 <!DOCTYPE html>
@@ -20,16 +20,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apuestas - APUTS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>@import url('../styles/PaginaPrincipal.css');</style>
+    <link rel="stylesheet" href="../styles/PaginaPrincipal.css">
+    <link rel="stylesheet" href="../styles/dark-mode.css">
 </head>
 
 <body>
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
 
-    <!-- NAVBAR -->
+ 
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid px-4">
             <a class="navbar-brand fw-bold" href="PaginaPrincipal.jsp">APUTS UTS</a>
             <div class="d-flex align-items-center">
+                <button id="theme-toggle" class="btn btn-light-mode">🌙</button>
                 <span class="navbar-text me-3">👋 <c:out value="${sessionScope.usuario}" /></span>
                 <form action="PaginaPrincipal.jsp" method="post" class="d-inline">
                     <button class="btn btn-outline-light me-2 btn-sm" type="submit">Home</button>
@@ -167,5 +177,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/theme.js" defer></script>
 </body>
 </html>

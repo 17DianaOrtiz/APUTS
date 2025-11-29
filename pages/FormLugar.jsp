@@ -29,13 +29,19 @@
         </c:choose>
     </title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/PaginaPrincipal.css">
+    <link rel="stylesheet" href="../styles/dark-mode.css">
 
-    <style>
-        body { background: #f4f7fa; }
-        .card { box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 1rem; }
-    </style>
 </head>
 <body>
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
 
 <div class="container mt-5">
     <div class="card mx-auto" style="max-width: 600px;">
@@ -47,32 +53,32 @@
                 </c:choose>
             </h3>
 
-            <!-- 🔹 Si hay id_lugar = editar, si no = crear -->
+         
             <form method="post"
                   action="<c:choose>
                               <c:when test='${not empty param.id_lugar}'>../controller/ActualizarLugar.jsp</c:when>
                               <c:otherwise>../controller/GuardarLugar.jsp</c:otherwise>
                           </c:choose>">
 
-                <!-- Campo oculto solo si es edición -->
+               
                 <c:if test="${not empty param.id_lugar}">
                     <input type="hidden" name="id_lugar" value="${param.id_lugar}">
                 </c:if>
 
-                <!-- Nombre -->
+          
                 <div class="mb-3">
                     <label class="form-label">Nombre del Lugar</label>
                     <input type="text" name="nombre" class="form-control"
                            value="${lugar.nombre}" required>
                 </div>
 
-                <!-- Descripción -->
+         
                 <div class="mb-3">
                     <label class="form-label">Descripción</label>
                     <textarea name="descripcion" class="form-control" rows="3" required>${lugar.descripcion}</textarea>
                 </div>
 
-                <!-- Categoría -->
+              
                 <div class="mb-3">
                     <label class="form-label">Categoría</label>
                     <select name="categoria" class="form-select" required>
@@ -85,28 +91,28 @@
                     </select>
                 </div>
 
-                <!-- Ubicación -->
+                
                 <div class="mb-3">
                     <label class="form-label">Ubicación</label>
                     <input type="text" name="ubicacion" class="form-control"
                            value="${lugar.ubicacion}" required>
                 </div>
 
-                <!-- Valor APUTS -->
+              
                 <div class="mb-3">
                     <label class="form-label">Valor en APUTS</label>
                     <input type="number" name="aputs_valor" class="form-control"
                            value="${lugar.aputs_valor}" min="1" required>
                 </div>
 
-                <!-- Fecha -->
+            
                 <div class="mb-3">
                     <label class="form-label">Fecha</label>
                     <input type="datetime-local" name="fecha" class="form-control"
                     value="<fmt:formatDate value='${lugar.fecha}' pattern='yyyy-MM-dd\'T\'HH:mm' />" required>
                 </div>
 
-                <!-- Botones -->
+              
                 <div class="d-flex justify-content-between mt-4">
                     <a href="Lugares.jsp" class="btn btn-secondary">Cancelar</a>
                     <button type="submit" class="btn btn-primary">
@@ -127,5 +133,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/theme.js" defer></script>
 </body>
 </html>

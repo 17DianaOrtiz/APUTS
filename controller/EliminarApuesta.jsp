@@ -6,14 +6,14 @@
     int idApuesta = Integer.parseInt(request.getParameter("id_apuesta"));
 %>
 
-<!-- Primero eliminamos los registros relacionados -->
+
 <sql:update dataSource="${sistema}">
     DELETE FROM apuestas_usuarios
     WHERE id_apuesta = ?;
     <sql:param value="<%= idApuesta %>"/>
 </sql:update>
 
-<!-- Luego eliminamos la apuesta -->
+
 <sql:update dataSource="${sistema}">
     DELETE FROM apuestas
     WHERE id_apuesta = ?;

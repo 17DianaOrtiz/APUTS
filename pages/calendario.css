@@ -1,0 +1,75 @@
+/* Estilos para el contenedor del calendario */
+#calendar-container {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Estilos para el header del calendario (mes y año) */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header h5 {
+    margin: 0;
+    font-weight: bold;
+}
+
+/* Estilos para la tabla del calendario */
+.calendar-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.evento-dot {
+    display: block;
+    width: 7px;
+    height: 7px;
+    background: red;
+    border-radius: 50%;
+    margin: 2px auto 0;
+}
+.evento-dia {
+    position: relative;
+}
+
+.evento-dia::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+}
+
+.calendar-table th {
+    padding: 10px;
+    background-color: #f8f9fa;
+    color: #6c757d;
+    font-size: 0.9em;
+}
+
+.calendar-table td {
+    padding: 15px 10px;
+    border: 1px solid #dee2e6;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.calendar-table td:hover {
+    background-color: #e9ecef;
+}
+
+.calendar-table .today {
+    background-color: #0dcaf0; /* Color info de Bootstrap */
+    color: white;
+    font-weight: bold;
+}

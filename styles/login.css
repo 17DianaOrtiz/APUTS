@@ -1,67 +1,114 @@
+:root {
+    --uts-verde: #C3D730;
+    --verde-oscuro: #34531F;
+    --verde-profundo: #132F20;
+    --arena: #F8E9D4;
+    --gray-4: #575756;
+    --white: #ffffff;
+}
+
+/* Fondo institucional */
 body {
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #0077ff, #00c3ff);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
+    font-family: "Myriad Pro", "Poppins", sans-serif;
+    background: linear-gradient(120deg, var(--verde-profundo), var(--verde-oscuro));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
 
-        .login-box {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-            padding: 40px;
-            width: 350px;
-            text-align: center;
-            animation: fadeIn 0.6s ease-in-out;
-        }
+/* Caja principal login */
+.login-box {
+    background: var(--white);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    padding: 45px 35px;
+    width: 380px;
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
 
-        h1 {
-            color: #0077ff;
-            margin-bottom: 10px;
-        }
+/* Título */
+h1 {
+    color: var(--verde-oscuro);
+    font-weight: 800;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
 
-        p {
-            color: #555;
-            font-size: 14px;
-            margin-bottom: 30px;
-        }
+/* Texto pequeño */
+p {
+    color: var(--gray-4);
+    font-size: 16px;
+    margin-bottom: 28px;
+}
 
-        input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 10px;
-            border: 1px solid #ccc;
-            font-size: 15px;
-        }
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    font-size: 16px;
+    transition: .25s ease-in-out;
+    background: #fafafa;
+}
 
-        button {
-            width: 100%;
-            background-color: #0077ff;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
+input:focus {
+    border-color: var(--uts-verde);
+    box-shadow: 0 0 5px rgba(195,215,48,.5);
+    outline: none;
+}
 
-        button:hover {
-            background-color: #005fce;
-        }
+/* Botón principal */
+button {
+    width: 100%;
+    background-color: var(--uts-verde);
+    color: var(--verde-profundo);
+    border: none;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
 
-        .error {
-            color: #ff4d4d;
-            margin-top: 10px;
-            font-size: 14px;
-        }
+button:hover {
+    background-color: var(--verde-oscuro);
+    color: var(--white);
+}
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-  
+/* Botón registrarse */
+.btn-info {
+    background-color: var(--arena) !important;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 10px;
+    color: var(--verde-oscuro);
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    transition: .3s;
+}
+
+.btn-info:hover {
+    background-color: var(--uts-verde) !important;
+    color: var(--verde-profundo);
+}
+
+/* Error */
+.error {
+    color: #d80000;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Animación */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

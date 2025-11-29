@@ -12,7 +12,7 @@
 
 <c:choose>
     <c:when test="${resultado.rowCount > 0}">
-        <!-- Guardar usuario en sesión -->
+        
         <c:set var="usuario" value="${resultado.rows[0].nombre}" scope="session" />
         <c:set var="total_aputs" value="${resultado.rows[0].total_aputs}" scope="session" />
         <c:set var="id_usuario" value="${resultado.rows[0].id_usuario}" scope="session" />

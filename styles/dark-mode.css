@@ -1,0 +1,205 @@
+
+body.dark-mode {
+    --uts-verde: #C3D730;
+    --verde-oscuro: #A3B720;
+    --verde-profundo: #C3D730;
+    --rojo-uts: #6D100A;
+    --arena: #F8E9D4;
+    --gray-4: #ccc;
+    --white: #1a1a1a;
+    background-color: #1a1a1a;
+    color: #f2f2f2;
+}
+.dark-mode .navbar {
+    background: #111;
+    border-bottom: 5px solid var(--uts-verde);
+}
+.dark-mode .navbar-brand {
+    color: var(--uts-verde);
+}
+.dark-mode .navbar-text {
+    color: #f2f2f2;
+}
+.dark-mode .navbar .btn {
+    border-color: var(--uts-verde);
+    color: var(--uts-verde);
+}
+.dark-mode .navbar .btn:hover {
+    background: var(--uts-verde);
+    color: #111;
+}
+
+.dark-mode .welcome-section {
+    background: linear-gradient(90deg, #34531F, #132F20);
+    color: #f2f2f2;
+}
+
+.dark-mode .card {
+    background-color: #2b2b2b;
+    border: 1px solid #444;
+    color: #f2f2f2;
+}
+
+.dark-mode .card h4 {
+    color: var(--uts-verde);
+}
+
+.dark-mode .list-group-item {
+    background-color: #2b2b2b;
+    border-color: #444;
+    color: #f2f2f2;
+}
+
+.dark-mode .form-control {
+    background-color: #333;
+    border-color: #555;
+    color: #f2f2f2;
+}
+.dark-mode .form-control:focus {
+    background-color: #333;
+    border-color: var(--uts-verde);
+    color: #f2f2f2;
+    box-shadow: 0 0 0 0.25rem rgba(195, 215, 48, 0.25);
+}
+
+.dark-mode .btn-primary {
+    background: var(--uts-verde);
+    color: #111;
+    border: none;
+}
+.dark-mode .btn-primary:hover {
+    background: #A3B720;
+}
+
+.dark-mode footer {
+    background: #111;
+    color: var(--uts-verde);
+    border-top: 4px solid var(--uts-verde);
+}
+.dark-mode h1, .dark-mode h2, .dark-mode h3, .dark-mode h4, .dark-mode h5 {
+    color: var(--uts-verde);
+}
+
+.dark-mode .text-muted {
+    color: #aaa !important;
+}
+
+.dark-mode .modal-content {
+    background-color: #2b2b2b;
+    color: #f2f2f2;
+    border: 1px solid #444;
+}
+
+.dark-mode .modal-header, .dark-mode .modal-footer {
+    border-color: #444;
+}
+
+.dark-mode .close {
+    color: #f2f2f2;
+}
+.dark-mode .form-label {
+    color: #f2f2f2;
+}
+
+.dark-mode.register-page {
+    background: #1a1a1a;
+}
+
+.dark-mode .register-box {
+    background: #2b2b2b;
+}
+
+.dark-mode .login-link a {
+    color: var(--uts-verde);
+}
+.dark-mode .login-link a:hover {
+    color: #A3B720;
+}
+
+/* Login page specific dark mode styles */
+.dark-mode.login-page {
+    background: #1a1a1a;
+}
+.dark-mode .login-box {
+    background: #2b2b2b;
+}
+.dark-mode .login-box input {
+    background: #333;
+    border-color: #555;
+    color: #f2f2f2;
+}
+.dark-mode .btn-info {
+    background-color: #444 !important;
+    color: #f2f2f2;
+}
+.dark-mode .btn-info:hover {
+    background-color: var(--uts-verde) !important;
+    color: #111;
+}
+
+
+
+.dark-mode .table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #444;
+    --bs-table-color: #f2f2f2;
+    --bs-table-striped-bg: #323232; 
+    --bs-table-hover-bg: rgba(195, 215, 48, 0.2);
+}
+
+.dark-mode .table thead {
+    background-color: var(--uts-verde);
+    color: #111;
+}
+
+.dark-mode .table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #444;
+}
+
+.dark-mode .table tbody tr {
+    background-color: transparent; 
+}
+
+.dark-mode .table-striped > tbody > tr:nth-of-type(odd) > * {
+   --bs-table-accent-bg: transparent;
+}
+
+
+.dark-mode table tbody tr:hover {
+    background-color: rgba(195, 215, 48, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+
+/* Paginación Bootstrap */
+.dark-mode .pagination {
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.dark-mode .page-link {
+    background-color: transparent;
+    border: 1px solid var(--uts-verde);
+    color: var(--uts-verde);
+    margin: 0 2px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.dark-mode .page-link:hover {
+    background-color: var(--uts-verde);
+    color: #111;
+}
+
+.dark-mode .page-item.active .page-link {
+    background-color: var(--uts-verde);
+    border-color: var(--uts-verde);
+    color: #111;
+}
+
+.dark-mode .page-item.disabled .page-link {
+    color: #6c757d;
+    border-color: #444;
+}

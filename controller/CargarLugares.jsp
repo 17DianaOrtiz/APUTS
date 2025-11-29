@@ -3,9 +3,22 @@
 <%@ include file="../WEB-INF/jspf/conexion.jspf" %>
 
 <!-- 1. Consultar todos los lugares -->
+
+
 <sql:query var="lugares" dataSource="${sistema}">
-    SELECT * FROM lugares ORDER BY fecha DESC;
+    SELECT * FROM lugares 
+    WHERE 1 = 1
+    <c:if test="${not empty param.categoria}">
+        AND categoria = ?
+        <sql:param value="${param.categoria}" />
+    </c:if>
+    <c:if test="${not empty param.fecha}">
+        AND fecha = ?
+        <sql:param value="${param.fecha}" />
+    </c:if>
+    ORDER BY ABS(DATEDIFF(fecha, CURDATE())) ASC;
 </sql:query>
+
 
 <!-- 2. Pasar datos a request -->
 <c:set var="lugaresData" value="${lugares.rows}" scope="request" />

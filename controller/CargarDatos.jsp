@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ include file="../WEB-INF/jspf/conexion.jspf" %>
 
-<!-- Consulta de logros -->
+
 <sql:query var="logros" dataSource="${sistema}">
     SELECT * FROM logros 
     INNER JOIN usuarios ON logros.id_usuario = usuarios.id_usuario 
@@ -10,7 +10,7 @@
     <sql:param value="${sessionScope.usuario}" />
 </sql:query>
 
-<!-- Consulta combinada de total_aputs y promedios -->
+
 <sql:query var="aputsStats" dataSource="${sistema}">
     SELECT
         u.total_aputs,
@@ -36,7 +36,7 @@
     <sql:param value="${sessionScope.id_usuario}" />
 </sql:query>
 
-<!-- Guardar resultados en sesión -->
+
 <c:set var="total_aputs" value="${aputsStats.rows[0].total_aputs}" scope="session" />
 <c:set var="aputsFaltantesSess" value="${aputsStats.rows[0].aputs_faltantes}" scope="session"/>
 <c:set var="promedioSemanalSess" value="${aputsStats.rows[0].promedio_semanal}" scope="session"/>
@@ -44,5 +44,5 @@
 <c:set var="promedioAnualSess" value="${aputsStats.rows[0].promedio_anual}" scope="session"/>
 <c:set var="promedioSemestralSess" value="${aputsStats.rows[0].promedio_semestral}" scope="session"/>
 
-<!-- Calcular porcentaje -->
+
 <c:set var="aputsPorcentaje" scope="session" value="${(total_aputs / 96) * 100}" />

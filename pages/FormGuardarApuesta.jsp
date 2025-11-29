@@ -16,8 +16,18 @@
     <meta charset="UTF-8">
     <title>Crear Apuesta - APUTS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/PaginaPrincipal.css">
+    <link rel="stylesheet" href="../styles/dark-mode.css">
 </head>
-<body class="bg-light">
+<body >
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
 
 <div class="container mt-5">
     <h2 class="mb-4 text-center">➕ Crear Nueva Apuesta</h2>
@@ -43,5 +53,7 @@
     </form>
 </div>
 
+
+<script src="../js/theme.js" defer></script>
 </body>
 </html>

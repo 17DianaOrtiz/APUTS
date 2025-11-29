@@ -6,7 +6,7 @@
     Integer idUsuario = (Integer) session.getAttribute("id_usuario");
 %>
 
-<!-- 🔍 Unimos apuestas creadas y en las que el usuario participa -->
+
 <sql:query dataSource="${sistema}" var="MisApuestas">
     SELECT DISTINCT a.id_apuesta, a.titulo, a.descripcion, a.aputs, a.fecha_apuesta, a.estado_ganada,
            CASE WHEN a.id_usuario = ? THEN 'Creador' ELSE 'Participante' END AS tipo
