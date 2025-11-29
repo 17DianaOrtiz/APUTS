@@ -25,4 +25,4 @@
 <c:set scope="session" var="correo" value="${correo}" />
 
 <!-- Redirigir -->
-<c:redirect url="../paginas/PaginaPrincipal.jsp" />
+<c:redirect url="../pages/PaginaPrincipal.jsp" />
